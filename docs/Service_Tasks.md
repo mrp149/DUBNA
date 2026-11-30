@@ -189,7 +189,7 @@ Fortran subroutine `PTCHEK` follows a Madlen module directly.
 
 ## Output and cards
 
-### 11 — ВЫВОД, print spooler
+### 11 — ВЫВОД, start the print spooler.
 
 [TAPEPRNT](../besmtask/task47.ts2#L1); [TASK11](../besmtask/task11.ts1#L17174) only
 jumps to it.
@@ -206,7 +206,7 @@ jumps to it.
 - **Orders.** The spooler orders `…nР` are described in
   [Dubna_Commands.md](Dubna_Commands.md#print-spooler-orders).
 
-### 15 — ДАЙ П/К, punch cards from the console
+### 15 — ДАЙ П/К, punch a card using console input.
 
 [task47.ts2:1577](../besmtask/task47.ts2#L1577)
 
@@ -223,7 +223,7 @@ jumps to it.
   | `'^` | end of card |
   | `'_` | empty byte |
 
-### 16 — ОБМЕН ТЕКСТАМИ, ЕС tape ↔ BESM-6 file
+### 16 — ОБМЕН ТЕКСТАМИ, copies text files between and ЕС tape and BESM-6 tape.
 
 [task47.ts2:1825](../besmtask/task47.ts2#L1825). Copies text files between a 9-track ЕС
 tape and a BESM-6 tape file. Answers are lines `L=text`.
@@ -243,7 +243,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
   - `ТАК НЕЛЬЗЯ!`: the direction changed after a drive was chosen; the task ends.
   - `НЕТЕКСТОВАЯ ИНФОРМАЦИЯ!`: the data is not text.
 
-### 17 — ЛИСТИНГ, dump listings to an ЕС tape
+### 17 — ЛИСТИНГ, dumps listings to an ЕС tape.
 
 [task47.ts2:2087](../besmtask/task47.ts2#L2087)
 
@@ -254,7 +254,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 - **`МФ РАЗГРУЗКИ?`**: the ЕС drive.
 - **Errors.** `ОШ. ПРИКАЗ!`, `МАГНИТОФОН НЕ ЕС!`, `КАТАЛОГ ИСПОРЧЕН!`, `КАТАЛОГ ПОЛН!`.
 
-### 20 — УВВК-ПИ, copy a card deck
+### 20 — УВВК-ПИ, duplicates a card deck from the card reader.
 
 [task47.ts2:2326](../besmtask/task47.ts2#L2326)
 
@@ -265,11 +265,11 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 - **Console.** `УВВК-ПИ(Н)` at the start, `УВВК-ПИ(К)` at the end.
 - **Too long.** `БОЛЬШАЯ КОЛОДА`.
 
-### 26 — РАСП. П/К, prints the deck in the reader or write them to a file
+### 26 — РАСП. П/К, prints the card deck from the card reader or write the deck to a file.
 
 [task47.ts2:4522](../besmtask/task47.ts2#L4522)
 
-- **`26/`** prints the deck in the reader on the printer, one card per line, under the
+- **`26/`** prints the deck from the reader on the printer, one card per line, under the
   title `КАРТОЧНАЯ РАСПЕЧАТКА`.
   - Binary cards are marked `>BINARY ИЛИ СМ<`.
   - It stops at `>ДИСПЕТЧЕРСКИЙ КОНЕЦ<`.
@@ -277,7 +277,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
   - It asks `ЛЕНТА/ФАЙЛ(ЗОНА) :` and ends the file with a `*READ OLD` card.
   - Report: `ЗАПИСАНО nnn ЗОН.`, and `НЕ ВВ:nn,СМ:nn` if some cards were not taken.
 
-### 40 — ПЕРФОРАЦИЯ, punch from tape 6/PUNOUT (the spooled punch jobs from a batch run)
+### 40 — ПЕРФОРАЦИЯ, start of punching from tape 6/PUNOUT (punching jobs resulting from batch processing).
 
 [task47.ts2:8750](../besmtask/task47.ts2#L8750)
 
@@ -288,7 +288,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
   - `740/` inverts every word.
 - **No tape.** `НЕТ МЛ  6/PUNOUT!`.
 
-### 44 — ДИСПАК ВВОД, jobs in ДИСПАК format
+### 44 — ДИСПАК ВВОД, jobs in ДИСПАК format (с ДИСПАК паспортом)
 
 [task47.ts2:9556](../besmtask/task47.ts2#L9556), Б. Б. Сахаров.
 
@@ -297,7 +297,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
   `ВВД0:<шифр>`.
 - **Dialogue.** None.
 
-### 74 — ПАКЕТНЫЙ ВВОД, Prepare BATCH input from a card reader.
+### 74 — ПАКЕТНЫЙ ВВОД, reads jobs from the card reader to prepare for batch input (ПОТОК). Reading stops by double ДК card.
 
 [task47.ts2:14082](../besmtask/task47.ts2#L14082), Петров, 1976. Started by the order `ПВ`.
 
@@ -307,7 +307,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 - **Errors.** `ОШ.ПАСП.-`, `НЕ ВВ.-`, `КОНЕЦ ВВОДА`.
 - **Without `*NAME`.** A deck without `*NAME` is skipped up to its end-of-deck card.
 
-### 73 — ПАКЕТНЫЙ ВВОД (МЛ), Prepare BATCH input from an ЕС tape
+### 73 — ПАКЕТНЫЙ ВВОД (МЛ), copies jobs to the batch input from EC tape.
 
 [task47.ts2:13861](../besmtask/task47.ts2#L13861)
 
@@ -319,7 +319,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 
 ## Device tests
 
-### 21 — ТЕСТ АЦПУ, printer test
+### 21 — ТЕСТ АЦПУ, printer test.
 
 [task47.ts2:2415](../besmtask/task47.ts2#L2415)
 
@@ -328,7 +328,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 - **Output.** Prints a column ruler, 96 lines of shifting characters, then pattern blocks.
 - **Console.** `ТЕСТ АЦПУ(Н)` and `ТЕСТ АЦПУ(К)`.
 
-### 22 — ТЕСТ ПИ / ВВ, card punch and reader test
+### 22 — ТЕСТ ПИ / ВВ, card punch and reader test.
 
 [task47.ts2:2559](../besmtask/task47.ts2#L2559)
 
@@ -338,7 +338,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 - **Errors on the console.** `МАЛО П/К`, `ОШ.НОМЕРА`, `НЕСОВПАДЕНИЕ`.
 - **Errors on the printer.** A hole map and `СВОДКА ОШИБОК ПО СТРОКАМ`.
 
-### 23 — ТЕСТ ПЛ-80 / FS1501, paper tape test
+### 23 — ТЕСТ ПЛ-80 / FS1501, paper tape test.
 
 [task47.ts2:3067](../besmtask/task47.ts2#L3067), Н. И. Лиханская, ФИАЭ Троицк, 1979.
 
@@ -346,7 +346,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 - **`123/`** (any nonzero parameter) reads that tape on the FS-1501 reader and compares it.
   - Result: `O'KEY!`, or `НЕ ХВАТАЕТ:` and `ЛИШНЕЕ:` with bit maps.
 
-### 24 — ТЕСТ МЛ, tape test
+### 24 — ТЕСТ МЛ, tape test.
 
 [task47.ts2:3219](../besmtask/task47.ts2#L3219)
 
@@ -367,7 +367,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
 - **Results.** `Бnnn,МФnn+++` or `---`, with per-zone codes.
 - **Ending.** It loops; stop it with `NN.` *(unclear)*.
 
-### 25 — ТЕСТ МД / СЕРВИС МД, disk test and copy
+### 25 — ТЕСТ МД / СЕРВИС МД, disk test and copy.
 
 [TASK25*](../besmtask/task47.ts2#L3360)
 
@@ -390,7 +390,7 @@ tape and a BESM-6 tape file. Answers are lines `L=text`.
   - Lines `МД-nn,zzzz(ccc/hh)-…` for bad tracks.
 - **Printer.** Error table and `СВОДКА ОШИБОК`.
 
-### 34 — ТЕСТ МЛ БЭСМ-6, tape loop for the oscilloscope
+### 34 — ТЕСТ МЛ БЭСМ-6, tape loop for the oscilloscope.
 
 [task47.ts2:16772](../besmtask/task47.ts2#L16772), А. Л. Давыдов. Its manual is in the
 comments.
@@ -429,7 +429,7 @@ the comments.
   owner, then every file with its zones and access: `R`, `W`, `ОБЩИЙ`, owners.
 - **End.** `.N`.
 
-### 30 — ПОДГОТОВКА МЛ, Format and Label (Named) magnetic tapes
+### 30 — ПОДГОТОВКА МЛ, format and labeling magnetic tapes (name assing).
 
 [task47.ts2:5109](../besmtask/task47.ts2#L5109) ("instead of TAPENAM")
 
@@ -448,7 +448,7 @@ the comments.
   - The confirmation `bbbb/NAME(zzzz)!`; an empty answer accepts.
 - **End.** `ИМЯ НА МЛ - bbbb/NAME(…)`.
 
-### 31 — РАЗМЕТКА МД, Format a disk pack
+### 31 — РАЗМЕТКА МД, format a disk pack.
 
 [task47.ts2:5492](../besmtask/task47.ts2#L5492)
 
@@ -490,7 +490,7 @@ the comments.
   - `136/` sends this to the printer too.
 - **`nn36/`** shows the label of tape drive nn; **`6nn36/`** that of disk module nn.
 
-### 43 — КОПИР.ДП, copy a disk pack
+### 43 — КОПИР.ДП, copy a disk pack.
 
 [task47.ts2:9019](../besmtask/task47.ts2#L9019), Троицк, 1979.
 
@@ -501,7 +501,7 @@ the comments.
 - **Bad tracks.** Retried 4 times. Each one left is printed with the file it belongs to.
 - **End.** `ПЕРЕПИСАНО!`.
 
-### 62 — РАЗМЕТКА, format a BESM-6 tape
+### 62 — РАЗМЕТКА, format a BESM-6 tape.
 
 [task47.ts2:10871](../besmtask/task47.ts2#L10871). See
 [Formatting_Tapes.md](Formatting_Tapes.md).
@@ -519,7 +519,7 @@ the comments.
   | 6 | D73STA |
   | 7 | ЦЫПЦЫП |
 
-### 63 — ПРОСМОТР МЛ, look at a tape, this is the analog of whatis
+### 63 — ПРОСМОТР МЛ, analysis of magnetic tape contents (similar to the whatis service).
 
 [task47.ts2:11546](../besmtask/task47.ts2#L11546), М. Ю. Попов.
 
@@ -554,7 +554,7 @@ the comments.
 - **Work.** Patches the dispatcher, the punch tables and LOADLIBR on the drum.
 - **Result.** `МС+++` if all three were patched.
 
-### 42 — ПРОСМОТР МОЗУ, dumps system memory on console
+### 42 — ПРОСМОТР МОЗУ, displays memory content on the console
 
 [task47.ts2:8861](../besmtask/task47.ts2#L8861); the name mode was added by В. Файн in
 1982.
@@ -567,7 +567,7 @@ the comments.
   - Questions: `ДАЙ ИМЯ`, `С КАКОГО ЭЛЕМЕНТА?`, `СКОЛЬКО?`, `ПРОДОЛЖИМ? (Y/N)`.
   - `442/` also prints a protocol.
 
-### 45 — РАЗНИЦА, compare a dump with the system in a troubleshooting
+### 45 — РАЗНИЦА, compares a memory dump to a system image. (used for troubleshooting).
 
 [task47.ts2:16720](../besmtask/task47.ts2#L16720), 1986; Fortran
 [DIFER](../besmtask/task11.ts1#L363). **Stub here** ([why](#stubbed-tasks)).
@@ -581,7 +581,7 @@ the comments.
 - **Related.** DD has a built-in program of the same name, which takes the drum from ТР3
   ([Switch_Registers.md](Switch_Registers.md)).
 
-### 60 — jobs in progress
+### 60 — list running jobs.
 
 [task47.ts2:10030](../besmtask/task47.ts2#L10030), Дубна 1978.
 
@@ -599,7 +599,7 @@ the comments.
   - The task-75 orders `ВРМ`, `ВЗ`, `СЗ`, `ТЗ` and `МЗ` call this task too.
 - **Statistics closed.** It prints `ИНЖ. СТАТИСТИКА ЗАКРЫТА` first (seen in SIMH).
 
-### 61 — DAY-FILE, Prints the system statistics file.
+### 61 — DAY-FILE, prints the system statistics file.
 
 [task47.ts2:10573](../besmtask/task47.ts2#L10573)
 
@@ -617,7 +617,7 @@ the comments.
 - **Console paging.** It pauses after every 15 lines.
 - **Errors.** `НЕТ ЛЕНТЫ`, `ОШ. НАБОР`.
 
-### 65 — ПРИОРИТЕТЫ, express queues
+### 65 — ПРИОРИТЕТЫ, list job queues.
 
 [task47.ts2:11678](../besmtask/task47.ts2#L11678), 1979.
 
@@ -632,7 +632,7 @@ the comments.
   ПОТОК: НЕТ!
   ```
 
-### 66 — Prints resources of queued BATCH jobs
+### 66 — Displays the requested resources (tapes and disk volumes) in jobs queued for batch input.
 
 [task47.ts2:11738](../besmtask/task47.ts2#L11738), Б. Б. Сахаров, 1979.
 
@@ -645,7 +645,7 @@ the comments.
 
 [task47.ts2:11928](../besmtask/task47.ts2#L11928), М. Ю. Попов.
 
-- **Purpose.** To initiate Non-Resident portion of the screen editor ELINE: it serves `ЭР-text` lines from the
+- **Purpose.** To invoke Non-Resident portion of the screen editor ELINE: it serves `ЭР-text` lines from the
   terminals.
 - **Stop.** `SCSTOP`.
 
@@ -677,7 +677,7 @@ the comments.
 | `МЗ/`, `ТЗ/` | Batch or terminal jobs with surnames (task 60) |
 | `ТФЗ/` | Asks `УКАЗАТЕЛЬ?` (a disk track), answers `ФАЙЛ: name ЗОНА nnnn` |
 
-### 76 — ИНЖЕНЕРНАЯ СТАТИСТИКА, Prepare and prints the engineering statistic report
+### 76 — ИНЖЕНЕРНАЯ СТАТИСТИКА, prepares and prints the engineering statistic report
 
 [task47.ts2:14194](../besmtask/task47.ts2#L14194)
 
